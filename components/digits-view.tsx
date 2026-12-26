@@ -15,7 +15,6 @@ import { useAppTranslations } from '@/components/custom/i18n-provider';
 import { formatAmount } from '@/lib/locale-format';
 import { CurrentTickDisplay } from './current-tick-display';
 import { DigitStatsBar } from './digit-stats-bar';
-import { TradeResults } from './trade-results';
 import { TradeControls } from './trade-controls';
 import { ConfigurableDigitsControls, ConfigurableBuyButton } from './configurable-digits-controls';
 import { TradeTypeChips } from '@/components/custom/trade-type-chips';
@@ -105,7 +104,6 @@ export interface DigitsViewProps {
   buyResult: BuyResult | null;
   buyError: string | null;
   clearBuyResult: () => void;
-  openPositions: import('../lib/types').OpenPosition[];
   // Branding (used by preview route; no-op in the real app)
   logoSrc?: string;
   appName?: string;
@@ -165,7 +163,6 @@ export function DigitsView({
   buyResult,
   buyError,
   clearBuyResult,
-  openPositions,
   logoSrc,
   appName,
   showAppName,
@@ -361,7 +358,6 @@ export function DigitsView({
           <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
             <div className="mx-auto flex w-full max-w-md flex-col gap-3 px-3 py-3">
               {isLoading ? <Skeleton className="h-[420px] w-full rounded-xl" /> : renderConfigurable()}
-              <TradeResults positions={openPositions} />
             </div>
           </div>
         ) : (
@@ -399,7 +395,6 @@ export function DigitsView({
                 <Card data-testid="market-column">
                   <CardContent className="pt-4">
                     {renderConfigurable(MARKET_COLUMN_KEYS, false)}
-                    <TradeResults positions={openPositions} />
                   </CardContent>
                 </Card>
                 <Card data-testid="controls-column">
@@ -436,7 +431,6 @@ export function DigitsView({
 
               <Card className="shrink-0 border shadow-sm mb-12">
                 <CardContent className="flex flex-col p-3 pt-3 sm:p-6 sm:pt-4 pb-2 sm:pb-6">
-                  <TradeResults positions={openPositions} />
                   {/* Symbol selector + tick display */}
                   <div className="flex flex-col pb-4 pt-1 sm:pb-6 sm:pt-2">
                     <SymbolSelector
@@ -525,7 +519,6 @@ export function DigitsView({
                       pipSize={pipSize}
                     />
                   </div>
-                  <TradeResults positions={openPositions} />
                   {/* Digit stats — hidden for Even/Odd */}
                   {tradeType !== 'even-odd' && (
                     <DigitStatsBar
