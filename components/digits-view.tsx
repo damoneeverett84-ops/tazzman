@@ -15,6 +15,7 @@ import { useAppTranslations } from '@/components/custom/i18n-provider';
 import { formatAmount } from '@/lib/locale-format';
 import { CurrentTickDisplay } from './current-tick-display';
 import { DigitStatsBar } from './digit-stats-bar';
+import { DigitWheel } from './digit-wheel';
 import { TradeResults, useSession, winChance } from './trade-results';
 import { TradeControls } from './trade-controls';
 import { ConfigurableDigitsControls, ConfigurableBuyButton } from './configurable-digits-controls';
@@ -202,12 +203,15 @@ export function DigitsView({
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   const session = useSession(openPositions, activeAccount?.account_id ?? 'guest');
   const results = (
+    <>
+    <DigitWheel digit={lastDigit} mode={contractMode} pick={selectedDigit} />
     <TradeResults
       session={session}
       chance={winChance(contractMode, selectedDigit)}
       stake={Number(stake)}
       payout={Number(proposal?.payout)}
     />
+    </>
   );
 
   // Logged-out Buy opens the login/sign-up prompt instead of sending a buy that
